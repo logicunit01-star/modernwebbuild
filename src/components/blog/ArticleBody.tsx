@@ -5,6 +5,7 @@ import { SaaSCACCalculator } from "./SaaSCACCalculator";
 import { SaaSLTVCalculator } from "./SaaSLTVCalculator";
 import { NextJSApiSecurityTool } from "./NextJSApiSecurityTool";
 import { NextJSComponentArchitectTool } from "./NextJSComponentArchitectTool";
+import { NextJSPrismaTool } from "./NextJSPrismaTool";
 
 interface ArticleBodyProps {
   content: string;
@@ -16,6 +17,7 @@ export function ArticleBody({ content, faqs }: ArticleBodyProps) {
   const hasLtvCalculator = content.includes("<!-- LTV_CALCULATOR -->");
   const hasApiSecurityTool = content.includes("<!-- API_SECURITY_TOOL -->");
   const hasRscTool = content.includes("<!-- RSC_ARCHITECT_TOOL -->");
+  const hasPrismaTool = content.includes("<!-- PRISMA_POSTGRES_TOOL -->");
 
   let bodyContent: React.ReactNode = (
     <div
@@ -84,6 +86,23 @@ export function ArticleBody({ content, faqs }: ArticleBodyProps) {
           dangerouslySetInnerHTML={{ __html: beforeTool }}
         />
         <NextJSComponentArchitectTool />
+        {afterTool && (
+          <div
+            className="article-prose"
+            dangerouslySetInnerHTML={{ __html: afterTool }}
+          />
+        )}
+      </>
+    );
+  } else if (hasPrismaTool) {
+    const [beforeTool, afterTool] = content.split("<!-- PRISMA_POSTGRES_TOOL -->");
+    bodyContent = (
+      <>
+        <div
+          className="article-prose"
+          dangerouslySetInnerHTML={{ __html: beforeTool }}
+        />
+        <NextJSPrismaTool />
         {afterTool && (
           <div
             className="article-prose"

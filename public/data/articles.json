@@ -1,5 +1,53 @@
 [
   {
+    "slug": "connect-postgresql-nextjs-prisma",
+    "title": "Connect PostgreSQL to Next.js Using Prisma ORM",
+    "description": "Learn how to connect PostgreSQL to Next.js with Prisma ORM, configure your database, create models, run migrations, and build CRUD operations.",
+    "publishedAt": "2026-12-01T12:00:00+00:00",
+    "updatedAt": "2026-12-01T12:00:00+00:00",
+    "category": "Web Architecture",
+    "tags": [
+      "Next.js",
+      "PostgreSQL",
+      "Prisma ORM",
+      "Web Architecture",
+      "Backend Development"
+    ],
+    "featuredImage": "/images/articles/connect-postgresql-nextjs-prisma/featured.webp",
+    "readingTime": "14 min read",
+    "wordCount": 3380,
+    "faqs": [
+      {
+        "question": "Can Next.js connect directly to PostgreSQL?",
+        "answer": "Yes. Next.js server-side code (Server Components, Server Actions, and Route Handlers) can connect directly to PostgreSQL using a database driver or an ORM such as Prisma. Database credentials and query logic must always remain on the server."
+      },
+      {
+        "question": "Is Prisma required to use PostgreSQL with Next.js?",
+        "answer": "No. Prisma is optional. You can use the node-postgres (pg) driver directly, SQL query builders, Drizzle ORM, or other tools. Prisma is widely preferred because it provides declarative schema management, versioned SQL migrations, and end-to-end TypeScript autocomplete."
+      },
+      {
+        "question": "Can I use Prisma inside a Next.js Server Component?",
+        "answer": "Yes. Because React Server Components execute exclusively on the server, they can await Prisma database queries directly without building an extra REST API endpoint for read operations."
+      },
+      {
+        "question": "Should I use Server Actions or API Routes for database operations?",
+        "answer": "Both work well depending on the use case. Server Actions are ideal for integrated form submissions and UI mutations inside the Next.js App Router. Route Handlers are better when you need standard HTTP endpoints for external clients, webhooks, or mobile applications."
+      },
+      {
+        "question": "Is PostgreSQL good for ecommerce applications?",
+        "answer": "Yes. PostgreSQL supports ACID transactions, relational foreign keys, composite indexing, strict data constraints, and complex reporting queries, making it an ideal database for ecommerce platforms, orders, and financial records."
+      },
+      {
+        "question": "Can PostgreSQL store data permanently?",
+        "answer": "Yes. PostgreSQL writes data persistently to disk. Records remain intact after users close their browsers or your Next.js server restarts, provided your managed database volume is maintained and backed up."
+      },
+      {
+        "question": "How do I update my database schema safely?",
+        "answer": "Edit your prisma/schema.prisma models and generate a migration locally with `npx prisma migrate dev --name update_schema`. For production deployments, apply committed migrations safely using `npx prisma migrate deploy`."
+      }
+    ]
+  },
+  {
     "slug": "react-server-vs-client-components",
     "title": "Server vs Client Components in Next.js: When to Use Each",
     "description": "Learn when to use React Server Components and Client Components in Next.js. Understand performance, state, data fetching, hydration, and practical examples.",

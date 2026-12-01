@@ -145,7 +145,7 @@ export default function HeroSection() {
 <ul class="wp-block-list">
 <li><strong>Static Site Generation (SSG):</strong> Pre-render pages that do not change per-user at build time using <code>export const dynamic = "force-static"</code>. This allows your edge CDN to serve raw HTML with single-digit millisecond TTFB.</li>
 <li><strong>Incremental Static Regeneration (ISR):</strong> Use <code>revalidate</code> intervals to balance content freshness with edge-cached delivery.</li>
-<li><strong>Database Optimization:</strong> Index foreign keys, prune heavy ORM joins, and utilize connection pooling (e.g., Prisma Accelerate or PgBouncer).</li>
+<li><strong>Database Optimization:</strong> Index foreign keys, prune heavy ORM joins, and utilize connection pooling (e.g., Prisma Accelerate or PgBouncer). See our complete setup guide on <a href="/blog/connect-postgresql-nextjs-prisma" class="text-blue-600 font-medium hover:underline">Connecting PostgreSQL to Next.js Using Prisma ORM</a>.</li>
 </ul>
 
 <div class="my-6 p-4 bg-slate-50 border-l-4 border-emerald-600 rounded-r-lg text-sm text-slate-700"><strong>Backend Latency & Route Security:</strong> Sluggish backend queries and unthrottled API endpoints directly sabotage TTFB and server availability. To build low-latency, resilient endpoints protected by rate limiting and schema validation, see our in-depth architecture guide on <a href="/blog/secure-nextjs-api-routes" class="text-emerald-700 font-semibold hover:underline">How to Build Secure APIs in Next.js: Authentication, Validation, and Rate Limiting</a>.</div>

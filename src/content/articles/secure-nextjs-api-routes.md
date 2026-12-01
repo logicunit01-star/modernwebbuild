@@ -33,7 +33,7 @@ faqs: [{"question":"Are Next.js API routes secure by default?","answer":"No. Nex
 <figcaption class="text-xs text-gray-500 text-center mt-2">Layered Next.js API security architecture: Rate limiting, server session authentication, Zod validation, and object-level authorization.</figcaption>
 </figure>
 
-<div class="my-6 p-4 bg-slate-50 border-l-4 border-blue-600 rounded-r-lg text-sm text-slate-700"><strong>Performance &amp; Optimization:</strong> Hardening your API architecture directly impacts server response times and user perception. Explore our comprehensive engineering guide on <a href="/blog/core-web-vitals-nextjs-optimization" class="text-blue-600 font-medium hover:underline">Core Web Vitals for Next.js: Practical Optimization Guide</a>.</div>
+<div class="my-6 p-4 bg-slate-50 border-l-4 border-blue-600 rounded-r-lg text-sm text-slate-700"><strong>Performance &amp; Optimization:</strong> Hardening your API architecture directly impacts server response times and user perception. Explore our comprehensive engineering guide on <a href="/blog/core-web-vitals-nextjs-optimization" class="text-blue-600 font-medium hover:underline">Core Web Vitals for Next.js: Practical Optimization Guide</a>, and review database query scoping in <a href="/blog/connect-postgresql-nextjs-prisma" class="text-blue-600 font-medium hover:underline">How to Connect PostgreSQL to Next.js Using Prisma ORM</a>.</div>
 
 <h2 class="wp-block-heading" id="quick-answer-what-makes-a-nextjs-api-secure">Quick Answer: What Makes a Next.js API Secure?</h2>
 
