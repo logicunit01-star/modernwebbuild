@@ -222,6 +222,8 @@ export async function POST(req: Request) {
 
 <div class="my-6 p-4 bg-slate-50 border-l-4 border-emerald-600 rounded-r-lg text-sm text-slate-700"><strong>Next.js API Security Architecture:</strong> Protecting financial webhooks and payment routes requires robust rate limiting, HMAC timing-safe validation, and schema parsing. Discover the full production blueprint in our guide on <a href="/blog/secure-nextjs-api-routes" class="text-emerald-700 font-semibold hover:underline">How to Build Secure APIs in Next.js: Authentication, Validation, and Rate Limiting</a>.</div>
 
+<div class="my-6 p-4 bg-slate-50 border-l-4 border-amber-500 rounded-r-lg text-sm text-slate-700"><strong>Digital Product &amp; Invoice Uploads:</strong> If your payment flow lets merchants upload product media or lets customers submit verification documents, use direct-to-cloud signed URLs—read our full implementation guide on <a href="/blog/file-uploads-nextjs-s3" class="text-amber-700 font-semibold hover:underline">File Uploads in Next.js: Server Actions, Validation &amp; Amazon S3</a>.</div>
+
 <h2 class="wp-block-heading" id="testing-and-production-cutover">Testing, Sandbox Validation &amp; Going Live</h2>
 
 <p class="wp-block-paragraph">Before pointing live domain traffic to your payment routes, execute a thorough testing matrix in your provider’s sandbox environment:</p>

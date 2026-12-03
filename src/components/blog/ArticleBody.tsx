@@ -6,6 +6,7 @@ import { SaaSLTVCalculator } from "./SaaSLTVCalculator";
 import { NextJSApiSecurityTool } from "./NextJSApiSecurityTool";
 import { NextJSComponentArchitectTool } from "./NextJSComponentArchitectTool";
 import { NextJSPrismaTool } from "./NextJSPrismaTool";
+import { NextJSFileUploadTool } from "./NextJSFileUploadTool";
 
 interface ArticleBodyProps {
   content: string;
@@ -18,6 +19,7 @@ export function ArticleBody({ content, faqs }: ArticleBodyProps) {
   const hasApiSecurityTool = content.includes("<!-- API_SECURITY_TOOL -->");
   const hasRscTool = content.includes("<!-- RSC_ARCHITECT_TOOL -->");
   const hasPrismaTool = content.includes("<!-- PRISMA_POSTGRES_TOOL -->");
+  const hasFileUploadTool = content.includes("<!-- FILE_UPLOAD_TOOL -->");
 
   let bodyContent: React.ReactNode = (
     <div
@@ -103,6 +105,23 @@ export function ArticleBody({ content, faqs }: ArticleBodyProps) {
           dangerouslySetInnerHTML={{ __html: beforeTool }}
         />
         <NextJSPrismaTool />
+        {afterTool && (
+          <div
+            className="article-prose"
+            dangerouslySetInnerHTML={{ __html: afterTool }}
+          />
+        )}
+      </>
+    );
+  } else if (hasFileUploadTool) {
+    const [beforeTool, afterTool] = content.split("<!-- FILE_UPLOAD_TOOL -->");
+    bodyContent = (
+      <>
+        <div
+          className="article-prose"
+          dangerouslySetInnerHTML={{ __html: beforeTool }}
+        />
+        <NextJSFileUploadTool />
         {afterTool && (
           <div
             className="article-prose"

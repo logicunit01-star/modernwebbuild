@@ -191,6 +191,10 @@ export async function GET() {
 
 <p class="wp-block-paragraph">Because TypeScript types are completely erased at compile time, they provide <strong>zero runtime protection</strong> against HTTP payloads. An attacker can submit unexpected types, malicious strings, or privileged fields.</p>
 
+<div class="my-6 p-4 bg-slate-50 border-l-4 border-amber-500 rounded-r-lg text-sm text-slate-700">
+  <strong>File Upload Endpoints:</strong> Handling binary files introduces extra risks like forged MIME types, oversized payloads, and path traversal. Apply Zod validation to temporary S3 presigned URLs in our guide on <a href="/blog/file-uploads-nextjs-s3" class="text-amber-700 font-semibold hover:underline">File Uploads in Next.js: Validation &amp; Amazon S3</a>.
+</div>
+
 <p class="wp-block-paragraph"><a href="https://zod.dev" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">Zod</a> enables strict runtime schema validation with automatic TypeScript type inference:</p>
 
 <pre class="bg-gray-900 text-gray-100 p-4 rounded-xl overflow-x-auto text-sm my-4 font-mono"><code>npm install zod</code></pre>

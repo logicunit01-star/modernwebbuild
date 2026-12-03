@@ -388,6 +388,10 @@ if (process.env.NODE_ENV !== "production") {
 
 <!-- PRISMA_POSTGRES_TOOL -->
 
+<div class="my-6 p-4 bg-slate-50 border-l-4 border-amber-500 rounded-r-lg text-sm text-slate-700">
+  <strong>Storing User Files &amp; Product Images:</strong> Never store large binary images inside PostgreSQL bytea columns. Instead, upload assets directly to Amazon S3 and persist only the storage key inside Prisma—learn how in our guide on <a href="/blog/file-uploads-nextjs-s3" class="text-amber-700 font-semibold hover:underline">How to Build File Uploads in Next.js: Server Actions, Validation, and Cloud Storage</a>.
+</div>
+
 <h2 class="wp-block-heading" id="step-9-and-10-server-components-and-actions">Step 9, 10 &amp; 11: Fetch &amp; Create Products With Server Components and Server Actions</h2>
 
 <p class="wp-block-paragraph">Next.js App Router lets you read PostgreSQL records directly inside an <code>async</code> Server Component, and mutate records cleanly using a <code>"use server"</code> Server Action.</p>

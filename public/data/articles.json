@@ -1,5 +1,57 @@
 [
   {
+    "slug": "file-uploads-nextjs-s3",
+    "title": "File Uploads in Next.js: A Complete Developer Guide",
+    "description": "Learn how to build secure file uploads in Next.js using TypeScript, validation, Amazon S3, and presigned URLs with practical examples.",
+    "publishedAt": "2026-12-03T12:00:00+00:00",
+    "updatedAt": "2026-12-03T12:00:00+00:00",
+    "category": "Web Architecture",
+    "tags": [
+      "Next.js",
+      "Amazon S3",
+      "File Uploads",
+      "Web Architecture",
+      "Backend Development"
+    ],
+    "featuredImage": "/images/articles/file-uploads-nextjs-s3/featured.webp",
+    "readingTime": "14 min read",
+    "wordCount": 3650,
+    "faqs": [
+      {
+        "question": "How do I upload files in Next.js?",
+        "answer": "You can upload files using Server Actions, Route Handlers, or direct-to-cloud object storage. For production apps handling images, PDFs, or larger assets, the recommended pattern is to generate a short-lived presigned URL on your Next.js server and upload directly from the browser to Amazon S3."
+      },
+      {
+        "question": "Can Next.js upload images directly to Amazon S3?",
+        "answer": "Yes. Your Next.js Route Handler authenticates the user, validates the requested file metadata, and signs a temporary S3 PutObjectCommand URL using @aws-sdk/s3-request-presigner. The browser then sends a direct HTTP PUT upload to S3 without ever exposing AWS credentials."
+      },
+      {
+        "question": "Should I use Server Actions or API Routes for file uploads?",
+        "answer": "Use Server Actions for simple, form-based uploads under Next.js body size limits (1 MB default). Use Route Handlers when you need custom HTTP endpoints, streaming multipart forms, or when issuing presigned URLs for direct-to-cloud uploads."
+      },
+      {
+        "question": "Where should I store uploaded files in a Next.js application?",
+        "answer": "For production deployments—especially serverless or edge platforms without persistent local disks—store uploaded files in durable object storage such as Amazon S3, Cloudflare R2, or a managed media pipeline, while saving only the file key and metadata in PostgreSQL."
+      },
+      {
+        "question": "How do I limit file size in Next.js?",
+        "answer": "Check file.size in your React UI for instant user feedback, then enforce strict size limits on the server via Zod schemas, signed S3 ContentLength constraints, and experimental.serverActions.bodySizeLimit in next.config.ts."
+      },
+      {
+        "question": "Are presigned URLs secure?",
+        "answer": "Presigned URLs grant time-limited permission to perform one specific storage action (such as PUT to a single UUID key). Generate them only after verifying user authentication and authorization, set short expirations (30-120 seconds), and never log them unnecessarily."
+      },
+      {
+        "question": "Can I save uploaded file URLs in PostgreSQL?",
+        "answer": "Yes. Use Prisma ORM to persist fileName, fileKey, contentType, size, and userId inside PostgreSQL. Storing the storage object key (such as uploads/uuid.webp) rather than a hardcoded full URL makes migrating CDNs or domains effortless later."
+      },
+      {
+        "question": "Can I upload multiple files in Next.js?",
+        "answer": "Yes. Extend your upload component to iterate over selected files, enforce per-file size and MIME validation, issue separate presigned URLs (or parallel uploads with capped concurrency), and track individual upload progress and errors."
+      }
+    ]
+  },
+  {
     "slug": "connect-postgresql-nextjs-prisma",
     "title": "Connect PostgreSQL to Next.js Using Prisma ORM",
     "description": "Learn how to connect PostgreSQL to Next.js with Prisma ORM, configure your database, create models, run migrations, and build CRUD operations.",
