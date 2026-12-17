@@ -7,6 +7,7 @@ import { NextJSApiSecurityTool } from "./NextJSApiSecurityTool";
 import { NextJSComponentArchitectTool } from "./NextJSComponentArchitectTool";
 import { NextJSPrismaTool } from "./NextJSPrismaTool";
 import { NextJSFileUploadTool } from "./NextJSFileUploadTool";
+import { NextJSRbacTool } from "./NextJSRbacTool";
 
 interface ArticleBodyProps {
   content: string;
@@ -20,6 +21,7 @@ export function ArticleBody({ content, faqs }: ArticleBodyProps) {
   const hasRscTool = content.includes("<!-- RSC_ARCHITECT_TOOL -->");
   const hasPrismaTool = content.includes("<!-- PRISMA_POSTGRES_TOOL -->");
   const hasFileUploadTool = content.includes("<!-- FILE_UPLOAD_TOOL -->");
+  const hasRbacTool = content.includes("<!-- RBAC_ARCHITECT_TOOL -->");
 
   let bodyContent: React.ReactNode = (
     <div
@@ -122,6 +124,23 @@ export function ArticleBody({ content, faqs }: ArticleBodyProps) {
           dangerouslySetInnerHTML={{ __html: beforeTool }}
         />
         <NextJSFileUploadTool />
+        {afterTool && (
+          <div
+            className="article-prose"
+            dangerouslySetInnerHTML={{ __html: afterTool }}
+          />
+        )}
+      </>
+    );
+  } else if (hasRbacTool) {
+    const [beforeTool, afterTool] = content.split("<!-- RBAC_ARCHITECT_TOOL -->");
+    bodyContent = (
+      <>
+        <div
+          className="article-prose"
+          dangerouslySetInnerHTML={{ __html: beforeTool }}
+        />
+        <NextJSRbacTool />
         {afterTool && (
           <div
             className="article-prose"

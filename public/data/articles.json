@@ -1,5 +1,57 @@
 [
   {
+    "slug": "role-based-access-control-nextjs",
+    "title": "Role-Based Access Control in Next.js: Complete Guide",
+    "description": "Learn how to implement role-based access control in Next.js using TypeScript, Prisma, server-side authorization, and secure permissions.",
+    "publishedAt": "2026-12-17T12:00:00+00:00",
+    "updatedAt": "2026-12-17T12:00:00+00:00",
+    "category": "Web Architecture",
+    "tags": [
+      "Next.js",
+      "RBAC",
+      "Authorization",
+      "Web Architecture",
+      "Application Security"
+    ],
+    "featuredImage": "/images/articles/role-based-access-control-nextjs/featured.webp",
+    "readingTime": "14 min read",
+    "wordCount": 3850,
+    "faqs": [
+      {
+        "question": "What is RBAC in Next.js?",
+        "answer": "RBAC stands for Role-Based Access Control. It is an authorization model that assigns granular permissions to defined roles such as ADMIN, MANAGER, and USER. In Next.js, RBAC is enforced on the server via session verification, centralized permission helpers, Server Components, Server Actions, and Route Handlers."
+      },
+      {
+        "question": "How do I protect an admin page in Next.js?",
+        "answer": "Verify the authenticated user's session and role directly inside the server-side page component or data-access layer using a helper like requirePermission('users:manage'). Never rely solely on hiding navigation links in the frontend."
+      },
+      {
+        "question": "Can I implement RBAC with Prisma ORM?",
+        "answer": "Yes. You can define a Role enum directly on your Prisma User model or model dedicated Role and Permission tables for dynamic policies. Prisma allows retrieving the user's live database role and scoping queries to ownership or tenant boundaries."
+      },
+      {
+        "question": "What is the difference between RBAC and authentication?",
+        "answer": "Authentication (AuthN) verifies who a user is through login credentials and session tokens, returning 401 on failure. Authorization and RBAC (AuthZ) control what that authenticated user can see or execute based on assigned roles and permissions, returning 403 on failure."
+      },
+      {
+        "question": "Should I store user roles in a database or JWT?",
+        "answer": "Both work when designed carefully. Storing and querying roles in PostgreSQL ensures immediate enforcement when an administrator demotes a user or revokes permissions, whereas JWT claims offer lower lookup latency but require careful short expiry or session invalidation strategies."
+      },
+      {
+        "question": "Can Next.js Middleware protect admin routes?",
+        "answer": "Next.js Middleware can perform fast preliminary route checks and redirects based on signed session cookies, but it should never be your only authorization gate. Sensitive data fetches, Server Actions, and API routes must always enforce permissions close to the database."
+      },
+      {
+        "question": "How do I restrict users to their own records?",
+        "answer": "Include the verified server session's user.id, ownerId, or organizationId directly inside your Prisma database where clause (for example: prisma.project.findFirst({ where: { id: projectId, ownerId: user.id } })). This prevents BOLA/IDOR exploits from URL ID tampering."
+      },
+      {
+        "question": "Is RBAC enough for a multi-tenant SaaS application?",
+        "answer": "Not by itself. Multi-tenant SaaS systems typically combine RBAC with tenant isolation, organization membership checks, and Attribute-Based Access Control (ABAC) rules so a manager in Tenant A can never access Tenant B's records."
+      }
+    ]
+  },
+  {
     "slug": "file-uploads-nextjs-s3",
     "title": "File Uploads in Next.js: A Complete Developer Guide",
     "description": "Learn how to build secure file uploads in Next.js using TypeScript, validation, Amazon S3, and presigned URLs with practical examples.",

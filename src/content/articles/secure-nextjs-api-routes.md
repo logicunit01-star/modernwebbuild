@@ -177,6 +177,10 @@ export async function GET() {
 <li><strong>Authorization (AuthZ):</strong> "Are you allowed to execute this action on this specific resource?" Validates roles, permissions, and ownership. (Returns <code>403 Forbidden</code> on failure).</li>
 </ul>
 
+<div class="my-6 p-4 bg-slate-50 border-l-4 border-violet-600 rounded-r-lg text-sm text-slate-700">
+  <strong>Full RBAC Architecture Guide:</strong> Ready to implement role enums in Prisma, centralized <code>can(role, permission)</code> checks, and Server Action authorization across your entire Next.js app? Read our step-by-step tutorial on <a href="/blog/role-based-access-control-nextjs" class="text-violet-700 font-semibold hover:underline">How to Implement Role-Based Access Control (RBAC) in Next.js</a>.
+</div>
+
 <p class="wp-block-paragraph">A user can be fully authenticated and still not be authorized to inspect an administrator dashboard or delete another user's project.</p>
 
 <h2 class="wp-block-heading" id="runtime-input-validation-zod">3. Validate API Input at Runtime with Zod</h2>

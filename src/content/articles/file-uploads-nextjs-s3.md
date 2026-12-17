@@ -289,7 +289,7 @@ export async function POST(request: NextRequest) {
 }</code></pre>
 
 <div class="my-6 p-4 bg-slate-50 border-l-4 border-emerald-600 rounded-r-lg text-sm text-slate-700">
-  <strong>Route Handler Hardening:</strong> Always enforce session authentication, rate limiting, and Zod parsing on public API endpoints. Explore our comprehensive blueprint on <a href="/blog/secure-nextjs-api-routes" class="text-emerald-700 font-semibold hover:underline">Secure API Development in Next.js: Authentication, Validation, and Rate Limiting</a>.
+  <strong>Route Handler Hardening &amp; RBAC:</strong> Always enforce session authentication, rate limiting, and Zod parsing on public API endpoints. Explore <a href="/blog/secure-nextjs-api-routes" class="text-emerald-700 font-semibold hover:underline">Secure API Development in Next.js</a> and restrict which user roles can issue presigned S3 upload URLs in <a href="/blog/role-based-access-control-nextjs" class="text-emerald-700 font-semibold hover:underline">Role-Based Access Control (RBAC) in Next.js</a>.
 </div>
 
 <!-- FILE_UPLOAD_TOOL -->

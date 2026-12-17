@@ -173,6 +173,10 @@ export default async function BlogPage() {
   <strong>Database Implementation Guide:</strong> Want step-by-step instructions for setting up PostgreSQL, Prisma 7 adapters, migrations, and a reusable client singleton inside Server Components? Read our tutorial on <a href="/blog/connect-postgresql-nextjs-prisma" class="text-indigo-700 font-semibold hover:underline">How to Connect PostgreSQL to Next.js Using Prisma ORM</a>.
 </div>
 
+<div class="my-6 p-4 bg-slate-50 border-l-4 border-violet-600 rounded-r-lg text-sm text-slate-700">
+  <strong>Server-Side Role Protection:</strong> Guarding admin pages and hiding restricted UI controls relies on keeping role checks inside Server Components. See our complete guide on <a href="/blog/role-based-access-control-nextjs" class="text-violet-700 font-semibold hover:underline">How to Implement Role-Based Access Control (RBAC) in Next.js</a>.
+</div>
+
 <p class="wp-block-paragraph">Crucially, database connection strings, ORM libraries (like Prisma or Drizzle), and query logic remain strictly on the server. The browser receives only pure, static HTML and a lightweight React Server Component payload.</p>
 
 <h3 class="wp-block-heading" id="core-benefits-of-rsc">Core Architectural Benefits of Server Components</h3>
